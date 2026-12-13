@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f7f9"/>
+      <stop offset="1" stop-color="#e8ecf1"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d5"/>
+      <stop offset="1" stop-color="#ffe9a6"/>
+    </linearGradient>
+    <linearGradient id="logic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2ecff"/>
+      <stop offset="1" stop-color="#c3d7ff"/>
+    </linearGradient>
+    <linearGradient id="final" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9d1"/>
+      <stop offset="1" stop-color="#ffb3a4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/>
+    </marker>
+    <filter id="drop" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style><![CDATA[
+      text { fill:#111827; }
+      .t   { font-size:14px; }
+      .title{font-size:28px; font-weight:800; letter-spacing:0.3px;}
+      .sub { font-size:14px; fill:#4b5563;}
+      .h   { font-size:16px; font-weight:700;}
+      .lbl { font-size:13px;}
+      .mono{ font-family:'JetBrains Mono', ui-monospace, Menlo, monospace; font-size:12px;}
+      .pill{ font-size:11px; font-weight:700; letter-spacing:0.3px;}
+      .wire{ stroke:#1f2937; stroke-width:2; fill:none;}
+      .wireR{stroke:#b91c1c; stroke-width:2.5; fill:none;}
+      .wireG{stroke:#15803d; stroke-width:2.5; fill:none;}
+      .caption{ font-size:12px; fill:#6b7280;}
+    ]]></style>
+  </defs>
+
+  <rect width="1400" height="900" fill="url(#bg)"/>
+
+  <text x="60" y="64" class="title">Process Safety Architecture — Northern Sector</text>
+  <text x="60" y="90" class="sub">ISA-84 / IEC 61511 Safety Instrumented Function (2oo3 vote) · LOTO energy isolation · H₂S gas detection. Mapped to the game's quest logic.</text>
+
+  <!-- Swim lanes -->
+  <g>
+    <rect x="60" y="130" width="1280" height="620" rx="12" fill="#ffffff" stroke="#d1d5db"/>
+    <!-- lane headers -->
+    <text x="90"  y="160" class="pill" fill="#92400e">FIELD / SENSORS</text>
+    <text x="500" y="160" class="pill" fill="#1d4ed8">LOGIC SOLVER (SIS)</text>
+    <text x="920" y="160" class="pill" fill="#b91c1c">FINAL ELEMENTS</text>
+    <line x1="470" y1="170" x2="470" y2="730" stroke="#e5e7eb" stroke-dasharray="4 4"/>
+    <line x1="900" y1="170" x2="900" y2="730" stroke="#e5e7eb" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- ====== FIELD / SENSORS ====== -->
+  <!-- 3 H2S sensors -->
+  <g filter="url(#drop)">
+    <g transform="translate(90,200)">
+      <rect width="330" height="80" rx="8" fill="url(#field)" stroke="#b45309"/>
+      <text x="16" y="24" class="h">H₂S Sensor AT-401A</text>
+      <text x="16" y="44" class="t">Electrochemical · 0–500 ppm · saturates at 100</text>
+      <text x="16" y="62" class="mono">Trip: 50 ppm · τ=4 s · 4–20 mA</text>
+    </g>
+    <g transform="translate(90,296)">
+      <rect width="330" height="80" rx="8" fill="url(#field)" stroke="#b45309"/>
+      <text x="16" y="24" class="h">H₂S Sensor AT-401B</text>
+      <text x="16" y="44" class="t">Redundant · galvanic isolation</text>
+      <text x="16" y="62" class="mono">Trip: 50 ppm · τ=4 s · 4–20 mA</text>
+    </g>
+    <g transform="translate(90,392)">
+      <rect width="330" height="80" rx="8" fill="url(#field)" stroke="#b45309"/>
+      <text x="16" y="24" class="h">H₂S Sensor AT-401C</text>
+      <text x="16" y="44" class="t">Different vendor · diversity</text>
+      <text x="16" y="62" class="mono">Trip: 50 ppm · τ=4 s · 4–20 mA</text>
+    </g>
+
+    <!-- CB-3 status -->
+    <g transform="translate(90,500)">
+      <rect width="330" height="80" rx="8" fill="url(#field)" stroke="#b45309"/>
+      <text x="16" y="24" class="h">Breaker CB-3 · Aux Contact</text>
+      <text x="16" y="44" class="t">Interlocks pump P-201 power rail</text>
+      <text x="16" y="62" class="mono">Open = de-energised · verified by LOTO</text>
+    </g>
+    <!-- Pressure interlock -->
+    <g transform="translate(90,596)">
+      <rect width="330" height="80" rx="8" fill="url(#field)" stroke="#b45309"/>
+      <text x="16" y="24" class="h">ΔP-DCP-13 · Differential Pressure</text>
+      <text x="16" y="44" class="t">Byford Dolphin interlock — clamp vs chamber</text>
+      <text x="16" y="62" class="mono">Interlock: |ΔP| ≤ 0.1 bar · hatch release</text>
+    </g>
+  </g>
+
+  <!-- ====== LOGIC ====== -->
+  <!-- 2oo3 voter -->
+  <g filter="url(#drop)">
+    <g transform="translate(520,230)">
+      <rect width="360" height="220" rx="10" fill="url(#logic)" stroke="#1d4ed8"/>
+      <text x="20" y="30" class="h">2oo3 Voter — SIL 2</text>
+      <text x="20" y="52" class="sub">Trip when ≥ 2 of 3 sensors agree.</text>
+      <!-- Diagram -->
+      <g transform="translate(20,74)">
+        <circle cx="20" cy="20" r="12" fill="#fff" stroke="#1f2937"/>
+        <text x="20" y="24" class="mono" text-anchor="middle">A</text>
+        <circle cx="20" cy="60" r="12" fill="#fff" stroke="#1f2937"/>
+        <text x="20" y="64" class="mono" text-anchor="middle">B</text>
+        <circle cx="20" cy="100" r="12" fill="#fff" stroke="#1f2937"/>
+        <text x="20" y="104" class="mono" text-anchor="middle">C</text>
+        <!-- majority gate -->
+        <path d="M60,8 Q120,60 60,112 Z" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+        <text x="80" y="62" class="mono" text-anchor="middle">2/3</text>
+        <line x1="32" y1="20" x2="60" y2="30" class="wire"/>
+        <line x1="32" y1="60" x2="60" y2="60" class="wire"/>
+        <line x1="32" y1="100" x2="60" y2="90" class="wire"/>
+        <line x1="112" y1="60" x2="160" y2="60" class="wire" marker-end="url(#arrow)"/>
+        <text x="172" y="54" class="mono">TRIP</text>
+        <text x="172" y="72" class="mono" fill="#6b7280">(latched)</text>
+      </g>
+      <text x="20" y="200" class="caption">Tolerates 1 sensor fault without tripping or missing.</text>
+    </g>
+
+    <!-- LOTO -->
+    <g transform="translate(520,480)">
+      <rect width="360" height="200" rx="10" fill="url(#logic)" stroke="#1d4ed8"/>
+      <text x="20" y="30" class="h">LOTO Energy Isolation</text>
+      <text x="20" y="52" class="sub">Per-worker lock; only owner may remove.</text>
+      <g transform="translate(20,74)" class="mono">
+        <text y="12">1 · Permit PTW-117 validated</text>
+        <text y="32">2 · Open breaker CB-3</text>
+        <text y="52">3 · Apply personal lock (tag = name)</text>
+        <text y="72">4 · Verify zero energy</text>
+        <text y="92">5 · Work performed (switch valve → C)</text>
+        <text y="112">6 · Owner removes lock → re-energise</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ====== FINAL ELEMENTS ====== -->
+  <g filter="url(#drop)">
+    <g transform="translate(940,200)">
+      <rect width="360" height="90" rx="8" fill="url(#final)" stroke="#991b1b"/>
+      <text x="20" y="28" class="h">Scrubber S-7 · forced OPEN</text>
+      <text x="20" y="48" class="t">Treats H₂S before atmospheric release</text>
+      <text x="20" y="68" class="mono">Energise-to-open · SIL 2 actuator</text>
+    </g>
+    <g transform="translate(940,306)">
+      <rect width="360" height="90" rx="8" fill="url(#final)" stroke="#991b1b"/>
+      <text x="20" y="28" class="h">Relief Valve RV-7 · ARMED</text>
+      <text x="20" y="48" class="t">Opens only after S-7 confirms OPEN</text>
+      <text x="20" y="68" class="mono">Sequence interlock (Bhopal lesson)</text>
+    </g>
+    <g transform="translate(940,412)">
+      <rect width="360" height="90" rx="8" fill="url(#final)" stroke="#991b1b"/>
+      <text x="20" y="28" class="h">Cooling Pump P-404</text>
+      <text x="20" y="48" class="t">Runs before scrubber command is accepted</text>
+      <text x="20" y="68" class="mono">Prerequisite stage</text>
+    </g>
+    <g transform="translate(940,518)">
+      <rect width="360" height="90" rx="8" fill="url(#final)" stroke="#991b1b"/>
+      <text x="20" y="28" class="h">Pump P-201 Lockout</text>
+      <text x="20" y="48" class="t">Standby pump C selected only when locked</text>
+      <text x="20" y="68" class="mono">LOTO check · Piper Alpha lesson</text>
+    </g>
+    <g transform="translate(940,624)">
+      <rect width="360" height="90" rx="8" fill="url(#final)" stroke="#991b1b"/>
+      <text x="20" y="28" class="h">Decompression Hatch DCP-13</text>
+      <text x="20" y="48" class="t">Release blocked until ΔP within band</text>
+      <text x="20" y="68" class="mono">Mechanical interlock · Byford Dolphin</text>
+    </g>
+  </g>
+
+  <!-- Wires: sensors → voter -->
+  <path class="wire" d="M420,240 C470,240 490,320 520,320" marker-end="url(#arrow)"/>
+  <path class="wire" d="M420,336 C470,336 490,340 520,340" marker-end="url(#arrow)"/>
+  <path class="wire" d="M420,432 C470,432 490,360 520,360" marker-end="url(#arrow)"/>
+  <!-- CB-3 → LOTO -->
+  <path class="wire" d="M420,540 C470,540 490,560 520,560" marker-end="url(#arrow)"/>
+  <!-- ΔP → interlock block (hatch) -->
+  <path class="wire" d="M420,636 C700,636 780,668 940,668" marker-end="url(#arrowRed)"/>
+
+  <!-- Voter → final elements (sequenced) -->
+  <path class="wireG" d="M880,322 C910,322 920,246 940,246" marker-end="url(#arrow)"/>
+  <path class="wireG" d="M880,340 C910,340 920,350 940,350" marker-end="url(#arrow)"/>
+  <path class="wireG" d="M880,360 C910,360 920,456 940,456" marker-end="url(#arrow)"/>
+  <!-- LOTO → pump lockout -->
+  <path class="wireR" d="M880,580 C910,580 920,562 940,562" marker-end="url(#arrowRed)"/>
+
+  <!-- Sequence labels on arrows -->
+  <text x="915" y="238" class="pill" fill="#15803d">3 · OPEN</text>
+  <text x="915" y="342" class="pill" fill="#15803d">4 · ARM</text>
+  <text x="915" y="448" class="pill" fill="#15803d">2 · START</text>
+  <text x="915" y="554" class="pill" fill="#b91c1c">LOCK</text>
+  <text x="915" y="660" class="pill" fill="#b91c1c">INTERLOCK</text>
+  <text x="430" y="332" class="pill" fill="#1d4ed8">2oo3</text>
+
+  <!-- Legend / footer -->
+  <g transform="translate(60,770)">
+    <rect width="1280" height="104" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+    <text x="20" y="28" class="h">Game-side mapping</text>
+    <g transform="translate(20,40)" class="t">
+      <text y="20">Quest 1 (Bhopal) enforces sequence 2 → 3 → 4: operating RV-7 before S-7 is OPEN reproduces the Bhopal failure and releases a lethal ppm burst.</text>
+      <text y="42">Quest 2 (Piper Alpha) enforces LOTO: breaker open → personal lock → zero-energy test → valve to pump C → owner removes lock → re-energise. Each check is server-authoritative.</text>
+      <text y="64">Side quest 4 (Byford Dolphin) requires balancing 4 chambers via valves before the DCP-13 interlock will release the hatch. Forcing it = violent decompression event.</text>
+    </g>
+  </g>
+
+</svg>

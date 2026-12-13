@@ -1,0 +1,43 @@
+{
+  "name": "TheLastShift",
+  "tree": {
+    "$className": "DataModel",
+
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared": {
+        "$path": "ReplicatedStorage/Shared"
+      }
+    },
+
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "GameServer": {
+        "$path": "ServerScriptService/GameServer.server.lua"
+      },
+      "Server": {
+        "$path": "ServerScriptService/Server"
+      }
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ClientMain": {
+          "$path": "StarterPlayer/StarterPlayerScripts/ClientMain.client.lua"
+        },
+        "ClientModules": {
+          "$path": "StarterPlayer/StarterPlayerScripts/ClientModules"
+        }
+      }
+    },
+
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Technology": "Future"
+      }
+    }
+  }
+}

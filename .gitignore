@@ -1,0 +1,52 @@
+# ============================================================
+#  Roblox Studio + Rojo — .gitignore
+# ============================================================
+
+# --- Roblox place / model files built by Studio or `rojo build` ---
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+*.rbxlx.lock
+/build/
+/out/
+
+# --- Rojo / Luau tooling ---
+sourcemap.json
+roblox.toml
+globalTypes.d.luau
+.luau-analyze/
+*.log
+
+# --- Package managers (Wally / Aftman / Rokit) ---
+/Packages/
+/ServerPackages/
+/DevPackages/
+/.rokit/
+/.aftman/
+
+# --- Node (if a JS toolchain is ever added) ---
+node_modules/
+
+# --- Editors ---
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+desktop.ini
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Local environment / secrets (never commit) ---
+.env
+.env.*
+*.pem
+*.key

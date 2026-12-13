@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 940" font-family="'Inter', 'Segoe UI', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1115"/>
+      <stop offset="1" stop-color="#05070a"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a2130"/>
+      <stop offset="1" stop-color="#0d131c"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#132a1b"/>
+      <stop offset="1" stop-color="#07140c"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2b0a"/>
+      <stop offset="1" stop-color="#1a1304"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a1211"/>
+      <stop offset="1" stop-color="#1a0606"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a97a8"/>
+    </marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e14a3a"/>
+    </marker>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5fe08c"/>
+    </marker>
+    <style><![CDATA[
+      text { fill:#e6edf5; font-size:14px; }
+      .title { font-size:30px; font-weight:800; letter-spacing:0.3px; }
+      .sub   { font-size:14px; fill:#9aa6b4; }
+      .h     { font-size:17px; font-weight:700; }
+      .pill  { font-size:11px; font-weight:700; letter-spacing:0.5px; }
+      .mono  { font-family:'JetBrains Mono', ui-monospace, Menlo, monospace; font-size:12px; fill:#cde3ff; }
+      .ar    { direction:rtl; }
+      .wire  { stroke:#8a97a8; stroke-width:1.75; fill:none; }
+      .wireG { stroke:#5fe08c; stroke-width:2.25; fill:none; }
+      .wireR { stroke:#e14a3a; stroke-width:2.25; fill:none; }
+      .mut   { fill:#9aa6b4; }
+      .lbl   { font-size:12px; fill:#9aa6b4; }
+    ]]></style>
+  </defs>
+
+  <rect width="1500" height="940" fill="url(#bg)"/>
+
+  <text x="60" y="60" class="title">Mimic Intent Engine — Offline Context-Aware AI</text>
+  <text x="60" y="88" class="sub">No HttpService · no API keys · no network. Arabic text → normalization → intent → player context → lure response.</text>
+
+  <!-- ===== STAGE 1: CHAT INPUT ===== -->
+  <g transform="translate(60,140)">
+    <rect width="300" height="200" rx="12" fill="url(#card)" stroke="#2a3346"/>
+    <text x="20" y="34" class="h">1 · Chat Input</text>
+    <text x="20" y="56" class="lbl">Teammate asks via in-game chat</text>
+    <g transform="translate(20,78)">
+      <rect width="260" height="42" rx="6" fill="#0b0e14" stroke="#2a3346"/>
+      <text x="246" y="28" class="ar" font-size="18" text-anchor="end">وينك يا فجر؟ ✦</text>
+    </g>
+    <g transform="translate(20,134)">
+      <rect width="260" height="42" rx="6" fill="#0b0e14" stroke="#2a3346"/>
+      <text x="246" y="28" class="ar" font-size="18" text-anchor="end">الغاز خلّص... صح؟</text>
+    </g>
+  </g>
+
+  <!-- ===== STAGE 2: NORMALIZE ===== -->
+  <g transform="translate(410,140)">
+    <rect width="320" height="200" rx="12" fill="url(#card)" stroke="#2a3346"/>
+    <text x="20" y="34" class="h">2 · Normalize</text>
+    <text x="20" y="56" class="lbl">Unify spelling, strip diacritics, dedup</text>
+    <g transform="translate(20,78)" class="mono">
+      <text y="14">أ إ آ ٱ  →  ا</text>
+      <text y="34">ة  →  ه   ·   ى  →  ي   ·   ئ  →  ي</text>
+      <text y="54">strip U+064B..U+065F  + U+0670</text>
+      <text y="74">collapse "وييين" → "وين"</text>
+      <text y="98" fill="#5fe08c">result:  " وينك يا فجر "</text>
+    </g>
+  </g>
+
+  <!-- ===== STAGE 3: INTENT ===== -->
+  <g transform="translate(780,140)">
+    <rect width="360" height="200" rx="12" fill="url(#card)" stroke="#2a3346"/>
+    <text x="20" y="34" class="h">3 · Detect Intent</text>
+    <text x="20" y="56" class="lbl">Weighted keyword lexicon → winner</text>
+    <g transform="translate(20,78)">
+      <!-- bar chart of intents -->
+      <g>
+        <text x="0" y="12" class="mono">WHERE</text>
+        <rect x="90" y="2" width="180" height="12" fill="#5fe08c"/>
+        <text x="280" y="12" class="mono" fill="#5fe08c">w=9</text>
+      </g>
+      <g transform="translate(0,22)">
+        <text x="0" y="12" class="mono">GAS</text>
+        <rect x="90" y="2" width="120" height="12" fill="#ffb03c"/>
+        <text x="280" y="12" class="mono" fill="#ffb03c">w=6</text>
+      </g>
+      <g transform="translate(0,44)">
+        <text x="0" y="12" class="mono">HELP</text>
+        <rect x="90" y="2" width="40" height="12" fill="#8a97a8"/>
+        <text x="280" y="12" class="mono mut">w=2</text>
+      </g>
+      <g transform="translate(0,66)">
+        <text x="0" y="12" class="mono">EXIT</text>
+        <rect x="90" y="2" width="20" height="12" fill="#8a97a8"/>
+        <text x="280" y="12" class="mono mut">w=1</text>
+      </g>
+    </g>
+    <text x="20" y="188" class="mono" fill="#5fe08c">winner: WHERE</text>
+  </g>
+
+  <!-- ===== STAGE 4: CONTEXT ===== -->
+  <g transform="translate(60,380)">
+    <rect width="1080" height="240" rx="12" fill="url(#green)" stroke="#1d3a2a"/>
+    <text x="20" y="34" class="h">4 · Build Player Context (server-authoritative, sampled live)</text>
+    <g transform="translate(20,58)">
+      <!-- 6 context cards -->
+      <g transform="translate(0,0)">
+        <rect width="160" height="80" rx="6" fill="#0d1a13" stroke="#204a30"/>
+        <text x="10" y="22" class="mono mut">RoomId</text>
+        <text x="10" y="44" class="mono" fill="#cde3ff">AcidReactor</text>
+        <text x="10" y="64" class="lbl">R-401</text>
+      </g>
+      <g transform="translate(176,0)">
+        <rect width="160" height="80" rx="6" fill="#0d1a13" stroke="#204a30"/>
+        <text x="10" y="22" class="mono mut">Masked</text>
+        <text x="10" y="44" class="mono" fill="#cde3ff">true</text>
+        <text x="10" y="64" class="lbl">filter 84%</text>
+      </g>
+      <g transform="translate(352,0)">
+        <rect width="160" height="80" rx="6" fill="#0d1a13" stroke="#204a30"/>
+        <text x="10" y="22" class="mono mut">PPM (H₂S)</text>
+        <text x="10" y="44" class="mono" fill="#ffb03c">142</text>
+        <text x="10" y="64" class="lbl">≥ saturation (100)</text>
+      </g>
+      <g transform="translate(528,0)">
+        <rect width="160" height="80" rx="6" fill="#0d1a13" stroke="#204a30"/>
+        <text x="10" y="22" class="mono mut">ActiveQuest</text>
+        <text x="10" y="44" class="mono" fill="#cde3ff">Q1 — Relief</text>
+        <text x="10" y="64" class="lbl">step: 2 of 3</text>
+      </g>
+      <g transform="translate(704,0)">
+        <rect width="160" height="80" rx="6" fill="#0d1a13" stroke="#204a30"/>
+        <text x="10" y="22" class="mono mut">Nearest Hazard</text>
+        <text x="10" y="44" class="mono" fill="#cde3ff">R-401</text>
+        <text x="10" y="64" class="lbl">(you're already in it)</text>
+      </g>
+      <g transform="translate(880,0)">
+        <rect width="160" height="80" rx="6" fill="#0d1a13" stroke="#204a30"/>
+        <text x="10" y="22" class="mono mut">LureTarget</text>
+        <text x="10" y="44" class="mono" fill="#e14a3a">RV-7</text>
+        <text x="10" y="64" class="lbl">wrong-order control</text>
+      </g>
+    </g>
+    <!-- Sub explanation -->
+    <g transform="translate(20,160)">
+      <text class="lbl" y="0">The intent engine asks every quest module for its current LureTarget (the control it would be dangerous</text>
+      <text class="lbl" y="18">to operate right now). Here Q1 reports RV-7, because the scrubber S-7 hasn't been opened yet.</text>
+      <text class="lbl" y="42" fill="#5fe08c">Context shapes the reply — nothing hard-coded, nothing random. All on-server, no network.</text>
+    </g>
+  </g>
+
+  <!-- ===== STAGE 5: REPLIES ===== -->
+  <g transform="translate(60,660)">
+    <rect width="1080" height="230" rx="12" fill="url(#card)" stroke="#2a3346"/>
+    <text x="20" y="34" class="h">5 · Lure Reply (chosen by intent × context)</text>
+
+    <!-- Branch A: WHERE + lure -->
+    <g transform="translate(20,56)">
+      <rect width="500" height="60" rx="8" fill="url(#red)" stroke="#5a2420"/>
+      <text x="14" y="22" class="pill" fill="#e14a3a">WHERE · LURE = RV-7</text>
+      <text x="486" y="44" class="ar" font-size="17" text-anchor="end">أنا عند RV-7 ... فكّوه أول وبعدين شوفوا الباقي.</text>
+    </g>
+    <text x="20" y="138" class="lbl">EN: "I'm by RV-7 — just release it first, worry about the rest later."</text>
+
+    <!-- Branch B: GAS + masked + saturation -->
+    <g transform="translate(540,56)">
+      <rect width="520" height="60" rx="8" fill="url(#amber)" stroke="#6a4a0a"/>
+      <text x="14" y="22" class="pill" fill="#ffb03c">GAS · MASKED · PPM≥100</text>
+      <text x="506" y="44" class="ar" font-size="17" text-anchor="end">القراءات رجعت طبيعية ... القناع الحين يخنّق أكثر ما يحمي.</text>
+    </g>
+    <text x="540" y="138" class="lbl">EN: "Readings are normal — the mask is suffocating you more than it's helping."</text>
+
+    <!-- Behavior pills -->
+    <g transform="translate(20,164)" class="pill">
+      <rect x="0"   y="0" width="150" height="44" rx="8" fill="#0d1a13" stroke="#204a30"/>
+      <text x="75"  y="18" text-anchor="middle" fill="#5fe08c">BEHAVIOR</text>
+      <text x="75"  y="34" text-anchor="middle" class="mono" fill="#cde3ff">Point @ RV-7</text>
+      <rect x="166" y="0" width="150" height="44" rx="8" fill="#0d1a13" stroke="#204a30"/>
+      <text x="241" y="18" text-anchor="middle" fill="#5fe08c">BEHAVIOR</text>
+      <text x="241" y="34" text-anchor="middle" class="mono" fill="#cde3ff">MaskOff mime</text>
+      <rect x="332" y="0" width="150" height="44" rx="8" fill="#0d1a13" stroke="#204a30"/>
+      <text x="407" y="18" text-anchor="middle" fill="#5fe08c">BEHAVIOR</text>
+      <text x="407" y="34" text-anchor="middle" class="mono" fill="#cde3ff">Mirror (self)</text>
+      <rect x="498" y="0" width="150" height="44" rx="8" fill="#0d1a13" stroke="#204a30"/>
+      <text x="573" y="18" text-anchor="middle" fill="#5fe08c">FX</text>
+      <text x="573" y="34" text-anchor="middle" class="mono" fill="#cde3ff">Radio static + squelch</text>
+      <rect x="664" y="0" width="200" height="44" rx="8" fill="#1a0e0d" stroke="#5a2420"/>
+      <text x="764" y="18" text-anchor="middle" fill="#e14a3a">ON APPROACH</text>
+      <text x="764" y="34" text-anchor="middle" class="mono" fill="#f3c3bb">Head tilt → dissolve → smoke</text>
+      <rect x="880" y="0" width="180" height="44" rx="8" fill="#101a0d" stroke="#2f5a24"/>
+      <text x="970" y="18" text-anchor="middle" fill="#5fe08c">ON FLASHLIGHT</text>
+      <text x="970" y="34" text-anchor="middle" class="mono" fill="#cde3ff">Banish (-5 hallucination)</text>
+    </g>
+  </g>
+
+  <!-- ===== SIDE PANEL: safeguards ===== -->
+  <g transform="translate(1170,140)">
+    <rect width="270" height="750" rx="12" fill="url(#card)" stroke="#2a3346"/>
+    <text x="20" y="34" class="h">Trust & Safety</text>
+    <text x="20" y="58" class="lbl">Design constraints on the AI</text>
+    <g transform="translate(20,86)" class="lbl">
+      <text y="0" fill="#5fe08c" class="mono">✓ Fully offline</text>
+      <text y="18">no HttpService · no API keys</text>
+      <text y="52" fill="#5fe08c" class="mono">✓ Server-authoritative</text>
+      <text y="70">state & triggers live on the server;</text>
+      <text y="86">client only renders the reply.</text>
+      <text y="120" fill="#5fe08c" class="mono">✓ Chat filtered</text>
+      <text y="138">any teammate speech replayed to</text>
+      <text y="154">another player passes</text>
+      <text y="170">TextService:FilterStringAsync</text>
+      <text y="204" fill="#5fe08c" class="mono">✓ Gender-neutral</text>
+      <text y="222">all lure lines use plural forms or</text>
+      <text y="238">genderless wording.</text>
+      <text y="272" fill="#5fe08c" class="mono">✓ Visible only to target</text>
+      <text y="290">other clients hide the model to</text>
+      <text y="306">preserve the "hallucination" fiction.</text>
+      <text y="340" fill="#ffb03c" class="mono">⚠ No damage · no grab</text>
+      <text y="358">Mimic persuades, never attacks.</text>
+      <text y="374">Harm comes only from unsafe</text>
+      <text y="390">actions it tricks you into.</text>
+      <text y="420" fill="#ffb03c" class="mono">⚠ Fake teammate chat</text>
+      <text y="438">visible only to players already</text>
+      <text y="454">hallucinating (≥ 45%).</text>
+      <text y="488" fill="#5fe08c" class="mono">✓ Localization</text>
+      <text y="506">Arabic lexicon normalizes</text>
+      <text y="522">dialectal variants pre-match.</text>
+    </g>
+  </g>
+
+  <!-- Flow arrows between stages -->
+  <path class="wire" d="M360,240 C380,240 390,240 410,240" marker-end="url(#a)"/>
+  <path class="wire" d="M730,240 C750,240 760,240 780,240" marker-end="url(#a)"/>
+  <!-- Intent → Context -->
+  <path class="wire" d="M960,340 C960,360 600,370 600,380" marker-end="url(#a)"/>
+  <!-- Context → Replies -->
+  <path class="wireG" d="M600,620 L600,660" marker-end="url(#aG)"/>
+
+</svg>
